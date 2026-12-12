@@ -133,6 +133,26 @@
   \noindent
   \settowidth{\refw}{#1}%
   #1\ \underline{\hspace{\dimexpr\linewidth-\refw-0.5em\relax}}\par}
+% Пустой макрос реферата оставляет подчёркивание бланка (ИЕНиМ, с. 9).
+% Раскрывается один уровень: длинный текст целиком остаётся внутри макроса.
+\makeatletter
+\newcommand{\vkrifempty}[1]{%
+  \expandafter\vkr@ifempty\expandafter{#1}}
+\newcommand{\vkr@ifempty}[1]{%
+  \if\relax\detokenize{#1}\relax
+    \expandafter\@firstoftwo
+  \else
+    \expandafter\@secondoftwo
+  \fi}
+\makeatother
+\newcommand{\vkrstat}[2]{%
+  \vkrifempty{#1}{\underline{\hspace{#2}}}{#1}}
+\newcommand{\vkrabsline}[2]{%
+  \vkrifempty{#2}{%
+    \refblankline{#1}%
+  }{%
+    \par #1#2\par
+  }}
 
 % —————————————————————————
 % Данные работы (замените значения перед началом набора текста)
@@ -167,6 +187,20 @@
 \newcommand{\VKRWorkType}{Выпускная квалификационная работа бакалавра}
 \newcommand{\VKRYear}{2026}
 \newcommand{\VKRPlace}{Екатеринбург}
+% Реферат (ИЕНиМ, с. 9). Пустая строка печатает подчёркивание бланка.
+% Ключевые слова — в именительном падеже, без точки в конце.
+\newcommand{\VKRReportPages}{}
+\newcommand{\VKRReportFigures}{}
+\newcommand{\VKRReportTables}{}
+\newcommand{\VKRReportSources}{}
+\newcommand{\VKRReportAppendices}{}
+\newcommand{\VKRReportKeywords}{}
+\newcommand{\VKRReportObject}{}
+\newcommand{\VKRReportAim}{}
+\newcommand{\VKRReportMethods}{}
+\newcommand{\VKRReportResults}{}
+\newcommand{\VKRReportApplication}{}
+\newcommand{\VKRReportSignificance}{}
 
 \hypersetup{
   pdftitle={\VKRTitle},
@@ -404,15 +438,27 @@
 
 % =============================== РЕФЕРАТ ====================================
 \fronttitle{РЕФЕРАТ}
-Отчет \underline{\hspace{1.2cm}} с., \underline{\hspace{0.8cm}} рис., \underline{\hspace{0.8cm}} табл., \underline{\hspace{1.2cm}} источн., \underline{\hspace{0.8cm}} прил.
+Отчет \vkrstat{\VKRReportPages}{1.2cm}~с.,
+\vkrstat{\VKRReportFigures}{0.8cm}~рис.,
+\vkrstat{\VKRReportTables}{0.8cm}~табл.,
+\vkrstat{\VKRReportSources}{1.2cm}~источн.,
+\vkrstat{\VKRReportAppendices}{0.8cm}~прил.
 
-\refkeywords{Ключевые слова:}
-\refblankline{Объект исследования~— }
-\refblankline{Цель работы~— }
-\refblankline{Методы исследования~— }
-\refblankline{Результаты и их новизна~— }
-\refblankline{Область применения~— }
-\refblankline{Значимость работы~— }
+\vkrifempty{\VKRReportKeywords}{%
+  \refkeywords{Ключевые слова:}%
+}{%
+  \par\noindent
+  \begingroup
+    \hyphenpenalty=10000\exhyphenpenalty=10000
+    Ключевые слова: \MakeUppercase{\VKRReportKeywords}\par
+  \endgroup}
+
+\vkrabsline{Объект исследования~— }{\VKRReportObject}
+\vkrabsline{Цель работы~— }{\VKRReportAim}
+\vkrabsline{Методы исследования~— }{\VKRReportMethods}
+\vkrabsline{Результаты и их новизна~— }{\VKRReportResults}
+\vkrabsline{Область применения~— }{\VKRReportApplication}
+\vkrabsline{Значимость работы~— }{\VKRReportSignificance}
 
 \fronttitle{МЕСТО ВЫПОЛНЕНИЯ РАБОТЫ}
 Работа выполнена в \VKRInstituteLoc, на \VKRDepartmentLoc{} Уральского федерального университета, г.~\VKRPlace.
