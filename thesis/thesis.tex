@@ -99,6 +99,9 @@
 \counterwithin{table}{section}
 \counterwithin{equation}{section}
 
+% Кавычки-ёлочки набираются командой, чтобы вид кавычек задавался в одном месте.
+\newcommand{\quotes}[1]{«#1»}
+
 % ИЕНиМ, с. 16: выше и ниже выключной формулы — не менее одной свободной строки.
 \AtBeginDocument{%
   \setlength{\abovedisplayskip}{\baselineskip}%
@@ -164,11 +167,11 @@
 % Для титула Ф. И. О. разбивается на две строки, как в образце ИЕНиМ (с. 24).
 \newcommand{\VKRStudentGenitiveTitle}{Смирнова Юрия\\Викторовича}
 \newcommand{\VKRGruppa}{\underline{\hspace{2.5cm}}}
-\newcommand{\VKRDirection}{04.03.01 «Химия»}
+\newcommand{\VKRDirection}{04.03.01 \quotes{Химия}}
 % Образовательная программа обязательна для магистра (ИЕНиМ, с. 24–26),
 % также указывается при наличии нескольких программ направления подготовки.
 % Оставьте значение пустым {}, если строка программы не требуется.
-\newcommand{\VKRProgram}{«Химия»}
+\newcommand{\VKRProgram}{\quotes{Химия}}
 \newcommand{\VKRInstitute}{Институт естественных наук и математики}
 \newcommand{\VKRInstituteLoc}{Институте естественных наук и математики}
 \newcommand{\VKRDepartment}{Кафедра органической химии и высокомолекулярных соединений/ Департамент фундаментальной и прикладной химии}
@@ -347,7 +350,7 @@
   \endgroup}
 \newcommand{\vkrdatefield}[3][c]{\underline{\makebox[#2][#1]{#3}}}
 \newcommand{\vkrdate}[4][121.9pt]{%
-  \mbox{«\vkrdatefield{27.8pt}{#2}»\hspace{0.8pt}%
+  \mbox{\quotes{\vkrdatefield{27.8pt}{#2}}\hspace{0.8pt}%
   \vkrdatefield{#1}{#3}\hspace{0.4pt}20\vkrdatefield[l]{16.8pt}{#4}\hspace{0.4pt}г.}}
 % Распорка для строк 10 pt: \strut сохраняет размеры 14 pt.
 \newcommand{\vkrsmallstrut}{\vrule height 8.68pt depth 3.72pt width 0pt}
