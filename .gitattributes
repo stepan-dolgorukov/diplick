@@ -1,0 +1,5 @@
+# Текстовые файлы — только LF, чтобы shebang и shellHook не ловили \r
+*       text=auto eol=lf
+
+# Бинарные файлы git не трогает
+*.pdf   -text
