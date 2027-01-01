@@ -99,6 +99,19 @@ env -u LD_LIBRARY_PATH latexmk -norc -xelatex -interaction=nonstopmode -halt-on-
 (`/etc/LatexMk`, `~/.latexmkrc`, `latexmkrc` в каталоге), чтобы сборка не
 зависела от настроек хоста.
 
+`compile.sh` также выставляет `SOURCE_DATE_EPOCH=315532800`: XeTeX подставляет
+эту фиксированную дату в метаданные PDF вместо текущего времени, и сборка
+становится побайтово воспроизводимой. Строка `/Creator` при этом фиксирована:
+в `thesis` её задаёт hyperref, в `report` — `\special{pdf:put @docinfo ...}`
+(см. § 32.2), потому что иначе XeTeX пишет туда текущее время. Проверка
+воспроизводимости: две чистые сборки дают одинаковый `sha256sum` PDF.
+
+Песочница Nix собирает оба PDF без доступа к хосту:
+
+```bash
+nix flake check
+```
+
 `latexmk` сам делает столько проходов, сколько нужно для содержания и ссылок.
 Если собираете `xelatex` вручную — запускайте **минимум дважды**.
 
@@ -145,7 +158,8 @@ env -u LD_LIBRARY_PATH pdftoppm -r 80 -png thesis/thesis.pdf /tmp/opencode/page
 | `liberation_ttf` | Liberation Mono для `\cyrillicfonttt` |
 | `poppler-utils`, `qpdf` | проверки из § 2.2 и работа с PDF |
 | `fontconfig` | утилиты `fc-match`/`fc-list` для проверки шрифтов; поставляются окружением, чтобы не зависеть от хоста |
-| `FONTCONFIG_FILE` (`makeFontsConf`) | fontspec ищет шрифты через fontconfig; без этого файла Times New Roman не находится. В `fontDirectories` входят `corefonts`, `liberation_ttf` и `${tex}/share/texmf-dist/fonts/opentype` — OTF-шрифты самого TeX Live (TeX Gyre Termes Math и др.). Без каталога TeX Live математический шрифт подхватывался из системного `/usr/share/texmf`, и на машине без него сборка падала с `fontspec Error: The font "TeX Gyre Termes Math" cannot be found` |
+| `FONTCONFIG_FILE` (свой `fonts.conf` через `writeText`) | fontspec ищет шрифты через fontconfig; без этого файла Times New Roman не находится. В `<dir>` входят `corefonts`, `liberation_ttf` и `${tex.texmfdist}/fonts/{opentype,truetype}` — шрифты самого TeX Live (TeX Gyre Termes Math и др.); дерево texmf лежит в выходе `texmfdist` окружения, а не в `share/texmf-dist`. Системные каталоги (`/usr/share/fonts`, `/etc/fonts`) сознательно не включены: иначе fontconfig мог подставить шрифт хоста, и другой Times New Roman изменил бы метрики титула и бланков. Без каталогов TeX Live математический шрифт подхватывался из системного `/usr/share/texmf`, и на машине без него сборка падала с `fontspec Error: The font "TeX Gyre Termes Math" cannot be found` |
+| `checks.<system>.pdfs` | `nix flake check` собирает оба PDF в песочнице Nix и кладёт их в результат — проверка самодостаточности окружения |
 | `shellHook` | снимает `LD_LIBRARY_PATH` (см. § 2.1) и выставляет `VKR_ENV=1` — по этой метке `compile.sh` понимает, что уже внутри оболочки |
 
 `corefonts` помечен как unfree, поэтому в `flake.nix` стоит
@@ -1352,6 +1366,10 @@ env -u LD_LIBRARY_PATH pdftoppm -r 100 -png thesis/thesis.pdf /tmp/opencode/pg
   обрывается на 18 bp раньше линии, поэтому линия длиннее текста на каждой
   строке. Строки выводятся по одной через `\vkrgap`: пока текст умещается
   в отведённые строки, подпись и заключение не смещаются.
+- **`\special{pdf:put @docinfo << /Creator (XeLaTeX) >>}`** — фиксированная
+  строка `/Creator` в метаданных PDF. Без неё XeTeX пишет туда текущее время
+  (`XeTeX output 2027.01.01:2327`), и PDF не воспроизводится побайтово
+  (в `thesis` эту строку задаёт hyperref).
 
 ### 32.3. Заполнение
 
