@@ -20,6 +20,9 @@
 \usepackage{array}
 
 \pagestyle{empty}
+% Иначе XeTeX пишет в /Creator текущее время («XeTeX output 2027.01.01:2327»),
+% и PDF не воспроизводится побайтово (в thesis эту строку задаёт hyperref).
+\special{pdf:put @docinfo << /Creator (XeLaTeX) >>}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 % Первая базовая линия — на 11,34 bp ниже верхнего поля, как в эталоне.

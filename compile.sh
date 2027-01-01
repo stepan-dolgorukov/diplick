@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Фиксированная дата (1980-01-01) для побайтовой воспроизводимости PDF:
+# XeTeX подставляет SOURCE_DATE_EPOCH в метаданные вместо текущего времени.
+export SOURCE_DATE_EPOCH=315532800
+
 die() { echo "compile.sh: $*" >&2; exit 1; }
 
 if [ "$#" -ne 1 ]; then
