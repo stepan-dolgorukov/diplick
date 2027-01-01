@@ -36,7 +36,14 @@
           ]);
 
           fontsConf = pkgs.makeFontsConf {
-            fontDirectories = [ pkgs.corefonts pkgs.liberation_ttf ];
+            fontDirectories = [
+              pkgs.corefonts
+              pkgs.liberation_ttf
+              # OTF-шрифты TeX Live (TeX Gyre Termes Math и др.) — иначе
+              # fontspec ищет их в системном /usr/share/texmf и падает там,
+              # где он не установлен
+              "${tex}/share/texmf-dist/fonts/opentype"
+            ];
           };
         in
         {
