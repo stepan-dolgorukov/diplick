@@ -21,7 +21,7 @@ fi
 cd "$(dirname "$src")"
 base=$(basename "$src")
 
-latexmk -xelatex -interaction=nonstopmode -halt-on-error "$base"
+latexmk -norc -xelatex -interaction=nonstopmode -halt-on-error "$base"
 
 pdf="${base%.tex}.pdf"
 [ -f "$pdf" ] || die "PDF was not created: $pdf"

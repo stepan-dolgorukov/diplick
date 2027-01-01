@@ -92,8 +92,12 @@ PDF и рабочие файлы появляются рядом с `.tex`-фа�
 
 ```bash
 cd /home/sdd/programming/diplick
-env -u LD_LIBRARY_PATH latexmk -xelatex -interaction=nonstopmode -halt-on-error thesis/thesis.tex
+env -u LD_LIBRARY_PATH latexmk -norc -xelatex -interaction=nonstopmode -halt-on-error thesis/thesis.tex
 ```
+
+Флаг `-norc` (его же передаёт `compile.sh`) отключает rc-файлы latexmk
+(`/etc/LatexMk`, `~/.latexmkrc`, `latexmkrc` в каталоге), чтобы сборка не
+зависела от настроек хоста.
 
 `latexmk` сам делает столько проходов, сколько нужно для содержания и ссылок.
 Если собираете `xelatex` вручную — запускайте **минимум дважды**.
