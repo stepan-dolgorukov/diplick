@@ -54,6 +54,8 @@
               tex
               pkgs.poppler-utils
               pkgs.qpdf
+              # fc-match/fc-list для проверок шрифтов (§ 2.4 AGENTS.md)
+              pkgs.fontconfig
             ];
 
             FONTCONFIG_FILE = "${fontsConf}";

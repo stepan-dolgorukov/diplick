@@ -140,6 +140,7 @@ env -u LD_LIBRARY_PATH pdftoppm -r 80 -png thesis/thesis.pdf /tmp/opencode/page
 | `corefonts` | Times New Roman (метрики титула и бланка задания сверены именно с ним) |
 | `liberation_ttf` | Liberation Mono для `\cyrillicfonttt` |
 | `poppler-utils`, `qpdf` | проверки из § 2.2 и работа с PDF |
+| `fontconfig` | утилиты `fc-match`/`fc-list` для проверки шрифтов; поставляются окружением, чтобы не зависеть от хоста |
 | `FONTCONFIG_FILE` (`makeFontsConf`) | fontspec ищет шрифты через fontconfig; без этого файла Times New Roman не находится. В `fontDirectories` входят `corefonts`, `liberation_ttf` и `${tex}/share/texmf-dist/fonts/opentype` — OTF-шрифты самого TeX Live (TeX Gyre Termes Math и др.). Без каталога TeX Live математический шрифт подхватывался из системного `/usr/share/texmf`, и на машине без него сборка падала с `fontspec Error: The font "TeX Gyre Termes Math" cannot be found` |
 | `shellHook` | снимает `LD_LIBRARY_PATH` (см. § 2.1) и выставляет `VKR_ENV=1` — по этой метке `compile.sh` понимает, что уже внутри оболочки |
 
